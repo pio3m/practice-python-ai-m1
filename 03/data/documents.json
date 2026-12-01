@@ -1,0 +1,32 @@
+[
+  {
+    "id": "DOC-001",
+    "type": "invoice",
+    "text": "Invoice 2024 01 15 issued by Nordic Parts Ltd to Greenfield Logistics for delivery of 40 industrial filters. Net amount 3200 EUR, VAT 23 percent, payment due within 14 days."
+  },
+  {
+    "id": "DOC-002",
+    "type": "contract",
+    "text": "This service agreement is concluded between Aurora Software and Blue Harbor Consulting for a period of twelve months. The supplier delivers monthly reports and support. Either party may terminate the agreement with thirty days written notice. Liability is limited to the total fees paid during the previous year."
+  },
+  {
+    "id": "DOC-003",
+    "type": "report",
+    "text": "Quarterly sales report: revenue grew by eight percent, mainly thanks to new enterprise customers in the retail sector."
+  },
+  {
+    "id": "DOC-004",
+    "type": "report",
+    "text": "Annual operations report. During the year the warehouse team processed more than twelve thousand orders and reduced average picking time by nine percent. Two new suppliers were onboarded, and one legacy contract was closed. Returns decreased slightly, although seasonal peaks in November and December still caused delays. The plan for next year includes automation of label printing and a pilot of barcode scanning on every shelf."
+  },
+  {
+    "id": "DOC-005",
+    "type": "invoice",
+    "text": "Invoice 2024 02 03 from Delta Print for office paper, total 480 PLN."
+  },
+  {
+    "id": "DOC-006",
+    "type": "contract",
+    "text": "Non disclosure agreement between Orion Labs and Kappa Systems. Both parties agree to keep confidential all technical documentation, pricing information and customer lists shared during the cooperation, for five years after its end."
+  }
+]

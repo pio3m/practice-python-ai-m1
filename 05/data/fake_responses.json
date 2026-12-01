@@ -1,0 +1,76 @@
+[
+  {
+    "id": "inv-001",
+    "document": "Faktura FV/2024/001, kwota netto 1000 PLN, VAT 23%.",
+    "question": "Jaka jest kwota brutto?",
+    "outcomes": [
+      {"type": "ok", "text": "Kwota brutto to 1230 PLN.", "usage": {"input_tokens": 1200, "output_tokens": 300}}
+    ]
+  },
+  {
+    "id": "inv-002",
+    "document": "Faktura FV/2024/002, termin płatności 14 dni.",
+    "question": "Jaki jest termin płatności?",
+    "outcomes": [
+      {"type": "rate_limit"},
+      {"type": "ok", "text": "Termin płatności to 14 dni.", "usage": {"input_tokens": 800, "output_tokens": 200}}
+    ]
+  },
+  {
+    "id": "ctr-001",
+    "document": "Umowa o dzieło DOC-102, okres obowiązywania 12 miesięcy.",
+    "question": "Na jaki okres zawarto umowę?",
+    "outcomes": [
+      {"type": "server_error"},
+      {"type": "server_error"},
+      {"type": "ok", "text": "Umowa obowiązuje 12 miesięcy.", "usage": {"input_tokens": 2000, "output_tokens": 500}}
+    ]
+  },
+  {
+    "id": "ctr-002",
+    "document": "Umowa najmu DOC-215, kaucja 3000 PLN.",
+    "question": "Jaka jest wysokość kaucji?",
+    "outcomes": [
+      {"type": "rate_limit"},
+      {"type": "rate_limit"},
+      {"type": "rate_limit"},
+      {"type": "ok", "text": "Kaucja wynosi 3000 PLN.", "usage": {"input_tokens": 900, "output_tokens": 100}}
+    ]
+  },
+  {
+    "id": "rep-001",
+    "document": "Raport kwartalny Q1: przychody 250 tys. PLN.",
+    "question": "Jakie były przychody?",
+    "outcomes": [
+      {"type": "auth_error"},
+      {"type": "ok", "text": "Przychody wyniosły 250 tys. PLN.", "usage": {"input_tokens": 700, "output_tokens": 150}}
+    ]
+  },
+  {
+    "id": "rep-002",
+    "document": "Raport kwartalny Q2: koszty 180 tys. PLN, przychody 310 tys. PLN.",
+    "question": "Jaki był zysk w Q2?",
+    "outcomes": [
+      {"type": "ok", "text": "Zysk w Q2 wyniósł 130 tys. PLN.", "usage": {"input_tokens": 3000, "output_tokens": 600}}
+    ]
+  },
+  {
+    "id": "inv-003",
+    "document": "Faktura FV/2024/003, nabywca: Alfa Sp. z o.o.",
+    "question": "Kto jest nabywcą?",
+    "outcomes": [
+      {"type": "server_error"},
+      {"type": "ok", "text": "Nabywcą jest Alfa Sp. z o.o.", "usage": {"input_tokens": 500, "output_tokens": 100}}
+    ]
+  },
+  {
+    "id": "ctr-003",
+    "document": "Umowa serwisowa DOC-330, SLA 24h.",
+    "question": "Jakie jest SLA?",
+    "outcomes": [
+      {"type": "server_error"},
+      {"type": "rate_limit"},
+      {"type": "server_error"}
+    ]
+  }
+]
