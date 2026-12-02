@@ -8,24 +8,24 @@ Document Assistant wysyła zapytania do zewnętrznego API modelu językowego. Si
 
 Pliki startowe:
 
-- `fake_client.py` – atrapa klienta. Jej **nie modyfikujesz**.
-- `starter.py` – szkielet funkcji oraz skrypt z pięcioma scenariuszami do uruchomienia.
+- `fake_client.py`: atrapa klienta. Nie modyfikuj jej.
+- `starter.py`: szkielet funkcji oraz skrypt z pięcioma scenariuszami do uruchomienia.
 
 Atrapa udostępnia (`fake_client.py`):
 
-- `FakeClient(outcomes)` – `outcomes` to lista wyników zwracanych kolejno przy kolejnych wywołaniach. Element może być wyjątkiem (zostanie rzucony) albo słownikiem odpowiedzi (zostanie zwrócony). Gdy lista się skończy, klient zwraca domyślną poprawną odpowiedź,
-- `client.create(messages, timeout)` – symulowane wywołanie API; zwraca słownik z polami `content` (`STR`) i `usage` (`DICT`),
-- `client.calls` – lista zapisanych wywołań (`LIST`), każde ma pola `messages` i `timeout`,
+- `FakeClient(outcomes)`: `outcomes` to lista wyników zwracanych kolejno przy kolejnych wywołaniach. Element może być wyjątkiem (zostanie rzucony) albo słownikiem odpowiedzi (zostanie zwrócony). Gdy lista się skończy, klient zwraca domyślną poprawną odpowiedź,
+- `client.create(messages, timeout)`: symulowane wywołanie API; zwraca słownik z polami `content` (`STR`) i `usage` (`DICT`),
+- `client.calls`: lista zapisanych wywołań (`LIST`), każde ma pola `messages` i `timeout`,
 - wyjątki: `RateLimitError` (429), `ServerError` (5xx), `APITimeoutError` (przekroczony czas oczekiwania), `BadRequestError` (400). Wyjątki HTTP dziedziczą po `APIError` i mają pole `status_code` (`INT`).
 
 Sygnatura funkcji w `starter.py`:
 
-- `client` – obiekt z metodą `create(messages, timeout)`,
-- `messages` – lista wiadomości (`LIST`),
-- `timeout` – limit czasu jednego wywołania w sekundach (`FLOAT`), domyślnie `10.0`,
-- `max_retries` – liczba **ponowień** po pierwszej nieudanej próbie (`INT`), domyślnie `3`,
-- `base_delay` – bazowy czas oczekiwania w sekundach (`FLOAT`), domyślnie `1.0`,
-- `sleep` – funkcja usypiająca (`CALLABLE`), domyślnie `time.sleep`. Dzięki niej scenariusze nie czekają naprawdę.
+- `client`: obiekt z metodą `create(messages, timeout)`,
+- `messages`: lista wiadomości (`LIST`),
+- `timeout`: limit czasu jednego wywołania w sekundach (`FLOAT`), domyślnie `10.0`,
+- `max_retries`: liczba **ponowień** po pierwszej nieudanej próbie (`INT`), domyślnie `3`,
+- `base_delay`: bazowy czas oczekiwania w sekundach (`FLOAT`), domyślnie `1.0`,
+- `sleep`: funkcja usypiająca (`CALLABLE`), domyślnie `time.sleep`. Dzięki niej scenariusze nie czekają naprawdę.
 
 Twoim zadaniem jest:
 

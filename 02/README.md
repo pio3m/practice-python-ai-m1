@@ -8,23 +8,23 @@ W Document Assistant prompty nie mogą być sklejane „na żywo” w losowych m
 
 Pracuj w pliku `starter.py`. Plik `.env.example` jest wzorem konfiguracji, a lokalny plik `.env` utworzysz sam na jego podstawie.
 
-**Szablony, które mają trafić do rejestru** (nazwa → wersja → treść):
+**Szablony, które mają trafić do rejestru** (nazwa, wersja, treść):
 
-- `invoice_summary` → `v1`:  
+- `invoice_summary`, wersja `v1`:  
   `Streść fakturę {invoice_id} w 2 zdaniach.` + pusta linia + `{document}`
-- `invoice_summary` → `v2`:  
+- `invoice_summary`, wersja `v2`:  
   `Streść fakturę {invoice_id} w 2 zdaniach. Podaj kwotę brutto i termin płatności.` + pusta linia + `{document}` + pusta linia + `Odpowiedz w formacie JSON: {"amount": <liczba>, "due_date": <data>}`
-- `contract_review` → `v1`:  
+- `contract_review`, wersja `v1`:  
   `Wskaż ryzyka w umowie {contract_id} dla strony: {party}.` + pusta linia + `{document}`
 
 Elementy w nawiasach klamrowych bez cudzysłowów (`{invoice_id}`, `{document}`, `{contract_id}`, `{party}`) to parametry. Fragment `{"amount": <liczba>, "due_date": <data>}` w `v2` to zwykły tekst. Po renderowaniu ma pozostać w wyniku dokładnie w tej postaci.
 
 **Konfiguracja (`.env.example`):**
 
-- `OPENAI_API_KEY` – klucz API (`str`), wymagany,
-- `DEFAULT_MODEL` – nazwa modelu (`str`), domyślnie `gpt-4o-mini`,
-- `REQUEST_TIMEOUT` – limit czasu zapytania w sekundach (`int`), domyślnie `30`,
-- `PROMPT_VERSION` – domyślna wersja promptu (`str`), domyślnie `v2`.
+- `OPENAI_API_KEY`: klucz API (`str`), wymagany,
+- `DEFAULT_MODEL`: nazwa modelu (`str`), domyślnie `gpt-4o-mini`,
+- `REQUEST_TIMEOUT`: limit czasu zapytania w sekundach (`int`), domyślnie `30`,
+- `PROMPT_VERSION`: domyślna wersja promptu (`str`), domyślnie `v2`.
 
 Twoim zadaniem jest:
 
@@ -38,7 +38,7 @@ Twoim zadaniem jest:
 - W bloku `if __name__ == "__main__":` pokaż działanie: wyrenderuj `invoice_summary` w wersji `v1` i `v2` dla tych samych parametrów, wyrenderuj `contract_review`, wywołaj `render` z brakującymi parametrami (złap błąd i wypisz komunikat) oraz wypisz konfigurację bez pełnego klucza API (np. tylko ostatnie 4 znaki).
 
 **Podpowiedź:**  
-Do wczytania `.env` użyj biblioteki `python-dotenv` (funkcja `load_dotenv`) i `os.getenv` – zobacz slajdy „Konfiguracja w jednym miejscu: config.py” i „Dobre praktyki: .env.example w repozytorium”. Rejestr wersji i pułapkę z klamrami oraz brakującymi parametrami znajdziesz w slajdach „Wersjonowanie promptów w kodzie” i „Pułapka: klamry w szablonie i brakujące parametry”. Zwróć uwagę na to, jak `str.format` traktuje literalne klamry i jaki błąd zgłasza przy braku klucza (`KeyError`).
+Do wczytania `.env` użyj biblioteki `python-dotenv` (funkcja `load_dotenv`) i `os.getenv`. Zobacz slajdy „Konfiguracja w jednym miejscu: config.py” i „Dobre praktyki: .env.example w repozytorium”. Rejestr wersji i pułapkę z klamrami oraz brakującymi parametrami znajdziesz w slajdach „Wersjonowanie promptów w kodzie” i „Pułapka: klamry w szablonie i brakujące parametry”. Zwróć uwagę na to, jak `str.format` traktuje literalne klamry i jaki błąd zgłasza przy braku klucza (`KeyError`).
 
 &nbsp;
 > :no_entry: *Jeśli nie posiadasz materiałów do tego zadania tj. **PDF, projekt + Code Review**, znajdziesz je na stronie [devmentor.pl](https://devmentor.pl/workshop-python-ai-m1)*

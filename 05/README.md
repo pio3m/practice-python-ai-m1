@@ -8,28 +8,28 @@ Zespół rozwija `DocumentAssistant`, czyli backend, który wysyła dokumenty do
 
 W pliku `starter.py` dostajesz gotową klasę `DocumentAssistant` (kod do przetestowania, nie modyfikuj go):
 
-- `DocumentAssistant(client, max_retries=2)` – `client` to obiekt z metodą `chat(messages)`,
-- `ask(document, question)` – wywołuje `client.chat(...)`. Przy `RateLimitError` lub `ServerError` ponawia próbę, maksymalnie `max_retries` razy (czyli łącznie najwyżej 3 wywołania). Przy `AuthError` nie ponawia i od razu zgłasza wyjątek. Po sukcesie zwraca słownik z kluczami `answer`, `cost` i `attempts`; po wyczerpaniu prób zgłasza ostatni wyjątek.
+- `DocumentAssistant(client, max_retries=2)`: `client` to obiekt z metodą `chat(messages)`,
+- `ask(document, question)`: wywołuje `client.chat(...)`. Przy `RateLimitError` lub `ServerError` ponawia próbę, maksymalnie `max_retries` razy (czyli łącznie najwyżej 3 wywołania). Przy `AuthError` nie ponawia i od razu zgłasza wyjątek. Po sukcesie zwraca słownik z kluczami `answer`, `cost` i `attempts`; po wyczerpaniu prób zgłasza ostatni wyjątek.
 
 Scenariusze awarii są zapisane w `data/fake_responses.json`. To lista obiektów:
 
-- `id` – identyfikator scenariusza (`TEXT`),
-- `document` – treść dokumentu (`TEXT`),
-- `question` – pytanie użytkownika (`TEXT`),
-- `outcomes` – kolejne wyniki kolejnych wywołań klienta (lista obiektów z polem `type`):
-  - `ok` – udana odpowiedź: pola `text` (`TEXT`) oraz `usage` z `input_tokens` i `output_tokens` (`INT`),
-  - `rate_limit` – klient zgłasza `RateLimitError`,
-  - `server_error` – klient zgłasza `ServerError`,
-  - `auth_error` – klient zgłasza `AuthError`.
+- `id`: identyfikator scenariusza (`TEXT`),
+- `document`: treść dokumentu (`TEXT`),
+- `question`: pytanie użytkownika (`TEXT`),
+- `outcomes`: kolejne wyniki kolejnych wywołań klienta (lista obiektów z polem `type`):
+  - `ok`: udana odpowiedź, pola `text` (`TEXT`) oraz `usage` z `input_tokens` i `output_tokens` (`INT`),
+  - `rate_limit`: klient zgłasza `RateLimitError`,
+  - `server_error`: klient zgłasza `ServerError`,
+  - `auth_error`: klient zgłasza `AuthError`.
 
 Odpowiedź udanego wywołania ma postać `{"text": ..., "usage": {"input_tokens": ..., "output_tokens": ...}}`. Jeśli scenariusz ma więcej wyników niż wykonano wywołań, nadmiarowe wyniki są po prostu nieużyte.
 
 Twoje zadania:
 
 1. W `starter.py` uzupełnij `build_side_effect(outcomes)` i `run_scenario(scenario)`. Funkcja `run_scenario` ma zbudować atrapę klienta (bez sieci) zasilaną kolejnymi wynikami scenariusza i uruchomić `DocumentAssistant(client, max_retries=2).ask(...)`. Ma zwrócić słownik `{"id", "success", "calls", "cost"}`:
-   - `success` – `True`, gdy `ask` zwróciło odpowiedź. Wyjątek z `ask` ma być przechwycony, a nie przerwać program,
-   - `calls` – liczba faktycznych wywołań `client.chat`,
-   - `cost` – koszt z odpowiedzi albo `0.0` przy porażce.
+   - `success`: `True`, gdy `ask` zwróciło odpowiedź. Wyjątek z `ask` ma być przechwycony, a nie przerwać program,
+   - `calls`: liczba faktycznych wywołań `client.chat`,
+   - `cost`: koszt z odpowiedzi albo `0.0` przy porażce.
 
    Następnie uruchom wszystkie scenariusze i podaj, **ile z nich zakończyło się sukcesem**.
 2. Podaj **łączną liczbę wywołań** `client.chat` we wszystkich scenariuszach.

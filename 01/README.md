@@ -2,19 +2,19 @@
 
 &nbsp;
 
-# `#01` Skomponuj wiadomości dla faktury (System Prompt + User Message)
+# `#01` Zbuduj wiadomości dla faktury (System Prompt + User Message)
 
 Pracujesz nad modułem „Invoice summarizer” w Enterprise Document Assistant. Zanim wyślesz zapytanie do LLM API, musisz przygotować listę wiadomości, w której instrukcje dla modelu są oddzielone od danych faktury i pytania użytkownika.
 
 W pliku `starter.py` masz gotowy słownik z danymi faktury oraz stałą z pytaniem użytkownika. Dane są już wczytane, a Ty uzupełniasz funkcję `build_messages()`.
 
 Struktura danych faktury (`INVOICE`):
-- `id` – identyfikator dokumentu (`str`),
-- `vendor` – nazwa sprzedawcy (`str`),
-- `issue_date` – data wystawienia w formacie `YYYY-MM-DD` (`str`),
-- `currency` – waluta faktury (`str`),
-- `total_gross` – kwota brutto (`float`),
-- `items` – lista pozycji, każda z polami `name` (`str`) i `net_price` (`float`).
+- `id`: identyfikator dokumentu (`str`),
+- `vendor`: nazwa sprzedawcy (`str`),
+- `issue_date`: data wystawienia w formacie `YYYY-MM-DD` (`str`),
+- `currency`: waluta faktury (`str`),
+- `total_gross`: kwota brutto (`float`),
+- `items`: lista pozycji, każda z polami `name` (`str`) i `net_price` (`float`).
 
 Twoim zadaniem jest:
 
